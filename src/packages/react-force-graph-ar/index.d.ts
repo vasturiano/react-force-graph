@@ -116,7 +116,7 @@ export interface ForceGraphProps<
 
   // Interaction
   onNodeHover?: (node: NodeObject<NodeType> | null, previousNode: NodeObject<NodeType> | null) => void;
-  onNodeClick?: (link: LinkObject<NodeType, LinkType>) => void;
+  onNodeClick?: (node: NodeObject<NodeType>) => void;
   onLinkHover?: (link: LinkObject<NodeType, LinkType> | null, previousLink: LinkObject<NodeType, LinkType> | null) => void;
   onLinkClick?: (link: LinkObject<NodeType, LinkType>) => void;
 }
