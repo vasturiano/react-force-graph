@@ -137,6 +137,10 @@ export interface ForceGraphProps<
   enableNodeDrag?: boolean;
   enableNavigationControls?: boolean;
   enablePointerInteraction?: boolean;
+
+  // Render control
+  optimizeNodeRendering?: NodeAccessor<NodeType, boolean>;
+  optimizeLinkRendering?: LinkAccessor<NodeType, LinkType, boolean>;
 }
 
 export interface ForceGraphMethods<

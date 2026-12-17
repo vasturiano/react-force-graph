@@ -83,7 +83,9 @@ const threeBasedPropTypes = {
   linkDirectionalParticleThreeObject: PropTypes.oneOfType([PropTypes.object, PropTypes.string, PropTypes.func]),
   forceEngine: PropTypes.oneOf(['d3', 'ngraph']),
   ngraphPhysics: PropTypes.object,
-  numDimensions: PropTypes.oneOf([1, 2, 3])
+  numDimensions: PropTypes.oneOf([1, 2, 3]),
+  optimizeNodeRendering: PropTypes.oneOfType([PropTypes.bool, PropTypes.string, PropTypes.func]),
+  optimizeLinkRendering: PropTypes.oneOfType([PropTypes.bool, PropTypes.string, PropTypes.func])
 };
 
 export const ForceGraph2DPropTypes = Object.assign({},

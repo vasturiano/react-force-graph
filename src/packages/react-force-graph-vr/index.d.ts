@@ -123,6 +123,10 @@ export interface ForceGraphProps<
   onNodeClick?: (node: NodeObject<NodeType>) => void;
   onLinkHover?: (link: LinkObject<NodeType, LinkType> | null, previousLink: LinkObject<NodeType, LinkType> | null) => void;
   onLinkClick?: (link: LinkObject<NodeType, LinkType>) => void;
+
+  // Render control
+  optimizeNodeRendering?: NodeAccessor<NodeType, boolean>;
+  optimizeLinkRendering?: LinkAccessor<NodeType, LinkType, boolean>;
 }
 
 export interface ForceGraphMethods<

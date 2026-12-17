@@ -190,6 +190,9 @@ Note that not all props listed below apply to all 4 components. The last 4 colum
 | <b>maxZoom</b> | <i>number</i> | 1000 | Highest zoom in level permitted on the 2D canvas. | :heavy_check_mark: | | | |
 | <b>onRenderFramePre</b> | <i>func</i> | *-* | Callback function to invoke at every frame, immediately before any node/link is rendered to the canvas. This can be used to draw additional external items on the canvas. The canvas context and the current global scale are included as parameters: `.onRenderFramePre(<canvas context>, <global scale>)`. | :heavy_check_mark: | | | |
 | <b>onRenderFramePost</b> | <i>func</i> | *-* | Callback function to invoke at every frame, immediately after the last node/link is rendered to the canvas. This can be used to draw additional external items on the canvas. The canvas context and the current global scale are included as parameters: `.onRenderFramePost(<canvas context>, <global scale>)`. | :heavy_check_mark: | | | |
+| <b>optimizeNodeRendering</b>|<i>bool</i>, <i>string</i> or <i>func</i>|`false`| Node accessor function, attribute or boolean to opt default nodes into `InstancedMesh` bundling to improve rendering performance. |  |:heavy_check_mark: |:heavy_check_mark:|:heavy_check_mark:|
+| <b>optimizeLinkRendering</b>|<i>bool</i>, <i>string</i> or <i>func</i>|`false`| Link accessor function, attribute or boolean to opt default links and directional arrows/particles into shared draw calls to improve rendering performance. | |:heavy_check_mark: |:heavy_check_mark:|:heavy_check_mark:|
+
 
 | Method | Arguments | Description | 2D | 3D | VR | AR |
 | --- | :--: | --- | :--: | :--: | :--: | :--: |
