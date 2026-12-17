@@ -44,7 +44,7 @@
     "dist/**/*"
   ],
   "dependencies": {
-    "3d-force-graph-vr": "^3.1",
+    "3d-force-graph-vr": "^3.2",
     "prop-types": "15",
     "react-kapsule": "^2.6"
   },
@@ -53,8 +53,8 @@
     "react": "*"
   },
   "devDependencies": {
-    "rimraf": "^6.1.4",
-    "rollup": "^4.68.8"
+    "rimraf": "^6.1.5",
+    "rollup": "^5.0.2"
   },
   "engines": {
     "node": ">=12"
