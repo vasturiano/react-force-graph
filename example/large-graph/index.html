@@ -16,18 +16,46 @@
   <script src="//cdn.jsdelivr.net/npm/@babel/standalone"></script>
   <script type="text/jsx" data-type="module">
     import ForceGraph3D from 'https://esm.sh/react-force-graph-3d?external=react';
-    import React from 'react';
+    import React, { useRef, useEffect } from 'react';
     import { createRoot } from 'react-dom';
 
-    fetch('../datasets/blocks.json').then(res => res.json()).then(data => {
-      createRoot(document.getElementById('graph')).render(
-        <ForceGraph3D
-          graphData={data}
-          nodeLabel={node => <div><b>{node.user}</b>: {node.description}</div>}
-          nodeAutoColorBy="user"
-          linkDirectionalParticles={1}
-        />
-      );
+    fetch('../datasets/mplate.mtx').then(res => res.text()).then(mtxData => {
+      let nodeSet = new Set();
+
+      const pairs = mtxData.split('\n')
+        .slice(14, -1)
+        .map(d => d.split(' '));
+
+      pairs.forEach(d => {
+        nodeSet.add(d[0]);
+        nodeSet.add(d[1]);
+      });
+
+      const nodes = Array.from(nodeSet).map(d => ({ id: d }));
+      const links = pairs.filter(d => d[0] !== d[1])
+        .map(d => ({ source: d[0], target: d[1] }));
+
+      const LargeGraph = () => {
+        const fgRef = useRef();
+
+        useEffect(() => {
+          fgRef.current.cameraPosition({ x: 9000, z: 0 });
+          fgRef.current.d3Force('charge').theta(2); // improve performance with Barnes-Hut optimization
+        }, []);
+
+        return <ForceGraph3D
+          ref={fgRef}
+          graphData={{ nodes, links }}
+          d3AlphaDecay={0.001}
+          d3VelocityDecay={0.1}
+          nodeRelSize={5}
+          linkOpacity={0.05}
+          optimizeNodeRendering={true}
+          optimizeLinkRendering={true}
+        />;
+      };
+
+      createRoot(document.getElementById('graph')).render(<LargeGraph />);
     });
   </script>
 </body>
